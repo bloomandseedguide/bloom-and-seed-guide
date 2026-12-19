@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom & Seed Guide — Practical Flower Growing & Germination</title>
+  <meta name="description" content="Practical flower seed germination guides, warm-climate gardening tips, and troubleshooting for home gardeners and growers." />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Paste Google AdSense script tag here once approved -->
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="/">Bloom & Seed Guide</a>
+      <div>
+        <a href="/">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Practical Flower Seed & Growing Guides</h1>
+    <p>Clear, tested advice on germinating flower seeds, managing heat and humidity, and fixing common seedling problems.</p>
+
+    <div class="card">
+      <h2><a href="/marigold-seed-germination.html">How to Start Marigold Seeds Indoors for Maximum Blooms</a></h2>
+      <p class="meta">Seed Starting • 5 min read</p>
+      <p>Exact soil temperature, light requirements, and watering tips to get strong, compact marigold seedlings without stretching or damping-off.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/vinca-seed-germination.html">Vinca (Catharanthus) Seed Germination & Warm-Climate Care</a></h2>
+      <p class="meta">Seed Starting • 4 min read</p>
+      <p>How to germinate vinca seeds reliably in warm climates, prevent root rot, and keep flowering beds dense.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/zinnia-seed-germination.html">How to Germinate Zinnia Seeds Without Transplant Shock</a></h2>
+      <p class="meta">Seed Starting • 4 min read</p>
+      <p>Direct sowing vs. plug trays for zinnias, ideal soil warmth, and spacing for cut-flower stems.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/prevent-damping-off-seedlings.html">How to Prevent Damping-Off in Flower Seed Trays</a></h2>
+      <p class="meta">Troubleshooting • 4 min read</p>
+      <p>Stop seedlings from pinching off at the soil line with sterile media, airflow, and watering discipline.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/coco-coir-vs-peat-seed-starting.html">Coco Coir vs. Peat Moss for Flower Seed Starting</a></h2>
+      <p class="meta">Substrates • 4 min read</p>
+      <p>Compare rehydration, drainage, pH, and sustainability when choosing a seed-starting substrate.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/hardening-off-flower-seedlings.html">Hardening Off Flower Seedlings: A 7-Day Transition Plan</a></h2>
+      <p class="meta">Transplanting • 3 min read</p>
+      <p>Acclimate indoor-grown flowers to direct UV and wind without bleaching leaves.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/cosmos-seed-germination.html">Cosmos Seed Germination: Lean Soil for Stronger Stems</a></h2>
+      <p class="meta">Seed Starting • 3 min read</p>
+      <p>Why over-fertilizing cosmos reduces blooms and how to sprout seeds in 7–10 days.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/celosia-seed-starting-guide.html">Celosia Seed Starting: Surface Sowing & Heat Needs</a></h2>
+      <p class="meta">Seed Starting • 3 min read</p>
+      <p>How to start plume and cockscomb celosia without burying tiny seeds too deep.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/fix-leggy-flower-seedlings.html">How to Fix Leggy Flower Seedlings (and Prevent Stretching)</a></h2>
+      <p class="meta">Troubleshooting • 3 min read</p>
+      <p>Diagnose tall, pale stems early and adjust light distance, temperature, and potting depth.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/bottom-watering-seed-trays.html">Bottom Watering Seed Trays: Step-by-Step Technique</a></h2>
+      <p class="meta">Watering • 3 min read</p>
+      <p>Build deeper roots and avoid washed-out seeds by watering trays from the bottom.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/flower-seed-storage-viability.html">Storing Flower Seeds for High Germination Next Season</a></h2>
+      <p class="meta">Seed Care • 3 min read</p>
+      <p>Control humidity and heat so leftover flower packets keep strong germination rates.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/gomphrena-growing-guide.html">Growing Gomphrena (Globe Amaranth) in Hot Climates</a></h2>
+      <p class="meta">Warm-Climate Flowers • 3 min read</p>
+      <p>Heat-tolerant bedding and cut blooms that handle drought and humidity with minimal fuss.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/pinching-annual-flowers-for-bushel-blooms.html">When (and When Not) to Pinch Annual Flower Seedlings</a></h2>
+      <p class="meta">Pruning • 3 min read</p>
+      <p>Trade one early center flower for branching stems on marigolds, zinnias, and cosmos.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/fungus-gnats-seed-trays.html">Controlling Fungus Gnats Around Indoor Seed Trays</a></h2>
+      <p class="meta">Troubleshooting • 3 min read</p>
+      <p>Break the larva cycle in moist potting mixes without harming young flower roots.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/grow-light-schedule-flower-seedlings.html">Grow Light Hours & Distance for Compact Flower Seedlings</a></h2>
+      <p class="meta">Equipment • 3 min read</p>
+      <p>Set a simple timer schedule so seedlings stay stocky without leaf scorch.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/rainy-season-flower-bed-drainage.html">Preparing Flower Beds for Heavy Rain & High Humidity</a></h2>
+      <p class="meta">Bed Prep • 3 min read</p>
+      <p>Raised mounds, mulch margins, and variety choices that survive downpours.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/raw-vs-pelleted-vs-film-coated-seeds.html">Raw vs. Pelleted vs. Film-Coated Flower Seeds: Which Should You Choose?</a></h2>
+      <p class="meta">Seed Care • 5 min read</p>
+      <p>Side-by-side comparison of size, sowing precision, disease protection, and pros and cons for every seed type.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/marigold-diseases-identification-control.html">Marigold Diseases: How to Identify &amp; Control Common Problems</a></h2>
+      <p class="meta">Troubleshooting • 5 min read</p>
+      <p>Cultural controls for gray mold, Alternaria leaf spot, Fusarium wilt, bacterial wilt, and Sclerotinia wilt.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/vinca-diseases-root-rot-control.html">Vinca Diseases &amp; Root Rot: Identification and Prevention Guide</a></h2>
+      <p class="meta">Troubleshooting • 5 min read</p>
+      <p>How to spot and prevent gray mold, Alternaria, Phytophthora, Pythium, Rhizoctonia, and black root rot.</p>
+    </div>
+
+    <div class="card">
+      <h2><a href="/how-to-read-flower-seed-packet.html">How to Read a Flower Seed Packet: Days to Bloom, Spacing &amp; Lot Dates</a></h2>
+      <p class="meta">Seed Care • 4 min read</p>
+      <p>Understand sowing depth, days to germination, packed-for dates, and spacing specs before planting.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bloom & Seed Guide &middot;
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+    </p>
+  </footer>
+</body>
+</html>
