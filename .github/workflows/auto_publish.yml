@@ -1,7 +1,22 @@
 name: Auto Publish Agent
 
 on:
-  workflow_dispatch: # Allows manual one-click runs
+  workflow_dispatch: # Allows manual one-click runs with optional inputs
+    inputs:
+      topic:
+        description: 'Article topic (e.g., How to pinch zinnias for more blooms)'
+        required: true
+        type: string
+      category:
+        description: 'Category label'
+        required: false
+        default: 'Seed Starting'
+        type: string
+      read_time:
+        description: 'Estimated read time'
+        required: false
+        default: '4 min read'
+        type: string
   schedule:
     - cron: '0 2 * * 1' # Runs every Monday at 09:00 Bangkok/Chiang Mai time (02:00 UTC)
 
@@ -19,6 +34,9 @@ jobs:
       - run: pip install google-genai
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POST_TOPIC: ${{ inputs.topic }}
+          POST_CATEGORY: ${{ inputs.category }}
+          POST_READ_TIME: ${{ inputs.read_time }}
         run: python scripts/publish_agent.py
       - name: Commit draft
         run: |
