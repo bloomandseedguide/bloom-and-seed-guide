@@ -5,8 +5,8 @@ from google import genai
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-topic = "How to start marigold seeds and manage common garden pests"
-slug = datetime.date.today().isoformat() + "-marigold-seed-starting"
+topic = "Zinnia spacing"
+slug = datetime.date.today().isoformat() + "-zinnia-spacing"
 
 prompt = f"""
 Write an original, helpful, SEO-friendly HTML article (body content only, no <html>/<body> tags) for a horticulture guide website about: "{topic}".
