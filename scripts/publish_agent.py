@@ -8,10 +8,13 @@ client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 SITE_URL = "https://bloomandseedguide.com"  # Switch to https://bloomandseedguide.com later
 
-topic = "How to prevent damping off in flower seedlings"
-slug = datetime.date.today().isoformat() + "-prevent-damping-off-guide"
-category = "Seedling Care"
-read_time = "4 min read"
+topic = os.environ.get("POST_TOPIC", "").strip() or "How to harden off flower seedlings before transplanting"
+category = os.environ.get("POST_CATEGORY", "").strip() or "Seed Starting"
+read_time = os.environ.get("POST_READ_TIME", "").strip() or "4 min read"
+
+# Auto-build a clean URL slug from the topic
+clean_slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
+slug = f"{datetime.date.today().isoformat()}-{clean_slug}"
 
 prompt = f"""
 Write an original, helpful, SEO-friendly HTML article (body content only, no <html>/<body> tags) for a horticulture guide website about: "{topic}".
