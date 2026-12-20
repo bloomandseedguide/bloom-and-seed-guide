@@ -1,12 +1,17 @@
 import datetime
+import html
 import os
 import re
 from google import genai
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-topic = "Zinnia spacing"
-slug = datetime.date.today().isoformat() + "-zinnia-spacing"
+SITE_URL = "https://bloomandseedguide.github.io/bloom-and-seed-guide"  # Switch to https://bloomandseedguide.com later
+
+topic = "How to prevent damping off in flower seedlings"
+slug = datetime.date.today().isoformat() + "-prevent-damping-off-guide"
+category = "Seedling Care"
+read_time = "4 min read"
 
 prompt = f"""
 Write an original, helpful, SEO-friendly HTML article (body content only, no <html>/<body> tags) for a horticulture guide website about: "{topic}".
@@ -32,12 +37,16 @@ article_html = (
 title_match = re.search(r"<h1[^>]*>(.*?)</h1>", article_html, re.IGNORECASE | re.DOTALL)
 page_title = re.sub(r"<[^>]+>", "", title_match.group(1)).strip() if title_match else topic
 
+first_p_match = re.search(r"<p[^>]*>(.*?)</p>", article_html, re.IGNORECASE | re.DOTALL)
+raw_summary = re.sub(r"<[^>]+>", "", first_p_match.group(1)).strip() if first_p_match else topic
+summary = (raw_summary[:157].rsplit(" ", 1)[0] + "...") if len(raw_summary) > 160 else raw_summary
+
 full_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{page_title} | Bloom &amp; Seed Guide</title>
+  <title>{html.escape(page_title)} | Bloom &amp; Seed Guide</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -56,8 +65,59 @@ full_html = f"""<!DOCTYPE html>
 """
 
 os.makedirs("posts", exist_ok=True)
-output_path = f"posts/{slug}.html"
-with open(output_path, "w", encoding="utf-8") as f:
+post_href = f"posts/{slug}.html"
+with open(post_href, "w", encoding="utf-8") as f:
     f.write(full_html)
 
-print(f"Published wrapped post to {output_path}")
+# Update homepage card
+index_path = "index.html"
+if os.path.exists(index_path):
+    with open(index_path, "r", encoding="utf-8") as f:
+        index_html = f.read()
+
+    marker = "<!-- AUTO-POSTS -->"
+    card_html = (
+        f'{marker}\n'
+        f'      <div class="card">\n'
+        f'        <h2><a href="{post_href}">{html.escape(page_title)}</a></h2>\n'
+        f'        <p class="meta">{html.escape(category)} &bull; {html.escape(read_time)}</p>\n'
+        f'        <p>{html.escape(summary)}</p>\n'
+        f'      </div>'
+    )
+
+    if post_href not in index_html and marker in index_html:
+        index_html = index_html.replace(marker, card_html, 1)
+        with open(index_path, "w", encoding="utf-8") as f:
+            f.write(index_html)
+        print(f"Added card for {post_href} to index.html")
+    else:
+        print("Skipped index.html update (already linked or marker missing)")
+
+# Generate ready-to-post Facebook copy
+post_url = f"{SITE_URL}/{post_href}"
+fb_prompt = f"""
+Write one ready-to-post Facebook Page caption for a gardening audience promoting this article:
+Title: {page_title}
+Summary: {summary}
+Link: {post_url}
+
+Format:
+- Short, engaging opening hook (1 sentence)
+- 3 concise, practical bullet tips using plain dashes (-)
+- 1 short question to invite comments
+- "Read the full guide here: {post_url}"
+- 3 relevant gardening hashtags
+Plain text only—no Markdown bold (**) or extra commentary.
+"""
+
+fb_response = client.models.generate_content(
+    model="gemini-3.5-flash-lite",
+    contents=fb_prompt,
+)
+
+os.makedirs("social", exist_ok=True)
+fb_path = f"social/{slug}-fb.txt"
+with open(fb_path, "w", encoding="utf-8") as f:
+    f.write(fb_response.text.strip())
+
+print(f"Published wrapped post to {post_href} and Facebook draft to {fb_path}")
