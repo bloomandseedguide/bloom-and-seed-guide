@@ -23,7 +23,7 @@ response = client.models.generate_content(
     contents=prompt,
     config=types.GenerateContentConfig(
         tools=[types.Tool(google_search=types.GoogleSearch())]
-    )
+    ),
 )
 
 article_html = response.text
