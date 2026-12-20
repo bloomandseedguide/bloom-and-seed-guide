@@ -6,7 +6,7 @@ from google import genai
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-SITE_URL = "https://bloomandseedguide.github.io/bloom-and-seed-guide"  # Switch to https://bloomandseedguide.com later
+SITE_URL = "https://bloomandseedguide.com"  # Switch to https://bloomandseedguide.com later
 
 topic = "How to prevent damping off in flower seedlings"
 slug = datetime.date.today().isoformat() + "-prevent-damping-off-guide"
