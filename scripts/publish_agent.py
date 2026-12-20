@@ -20,8 +20,7 @@ response = client.models.generate_content(
     contents=prompt,
 )
 
-article_html = response.text
-slug = datetime.date.today().isoformat() + "-heat-tolerant-flowers"
+article_html = article_html.replace("```html", "").replace("```", "").strip()
 
 os.makedirs("posts", exist_ok=True)
 with open(f"posts/{slug}.html", "w", encoding="utf-8") as f:
