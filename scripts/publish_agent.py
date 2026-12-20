@@ -8,6 +8,7 @@ topic = "Best heat-tolerant flowers to grow from seed in tropical climates"
 
 prompt = f"""
 Write an original, helpful, SEO-friendly HTML article (body content only, no <html>/<body> tags) for a horticulture guide website about: "{topic}".
+Use HTML tags only—no Markdown asterisks (*) or backticks.
 Include:
 - An engaging <h1> title
 - Clear <h2> and <h3> subheadings
@@ -20,7 +21,8 @@ response = client.models.generate_content(
     contents=prompt,
 )
 
-article_html = article_html.replace("```html", "").replace("```", "").strip()
+article_html = response.text.replace("```html", "").replace("```", "").strip()
+slug = datetime.date.today().isoformat() + "-heat-tolerant-flowers"
 
 os.makedirs("posts", exist_ok=True)
 with open(f"posts/{slug}.html", "w", encoding="utf-8") as f:
