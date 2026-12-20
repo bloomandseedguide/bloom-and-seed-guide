@@ -4,7 +4,7 @@ from google import genai
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-topic = "Best heat-tolerant flowers to grow from seed in tropical climates"
+topic = "How to start marigold seeds and manage common garden pests"
 
 prompt = f"""
 Write an original, helpful, SEO-friendly HTML article (body content only, no <html>/<body> tags) for a horticulture guide website about: "{topic}".
@@ -22,7 +22,7 @@ response = client.models.generate_content(
 )
 
 article_html = response.text.replace("```html", "").replace("```", "").strip()
-slug = datetime.date.today().isoformat() + "-heat-tolerant-flowers"
+slug = datetime.date.today().isoformat() + "-marigold-seed-starting"
 
 os.makedirs("posts", exist_ok=True)
 with open(f"posts/{slug}.html", "w", encoding="utf-8") as f:
