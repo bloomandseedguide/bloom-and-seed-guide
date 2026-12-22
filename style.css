@@ -102,6 +102,21 @@ footer a { color: var(--accent); margin: 0 0.5rem; text-decoration: none; }
   text-align: left;
   height: 2.2rem;
 }
+.print-btn {
+  background-color: #1b6d3c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.print-btn:hover {
+  background-color: #14532d;
+}
 
 @media print {
   header,
