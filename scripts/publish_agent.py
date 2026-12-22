@@ -6,7 +6,7 @@ from google import genai
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-SITE_URL = "https://bloomandseedguide.com"  # Switch to https://bloomandseedguide.com later
+SITE_URL = "https://bloomandseedguide.com"
 
 topic = os.environ.get("POST_TOPIC", "").strip() or "How to harden off flower seedlings before transplanting"
 category = os.environ.get("POST_CATEGORY", "").strip() or "Seed Starting"
@@ -123,4 +123,31 @@ fb_path = f"social/{slug}-fb.txt"
 with open(fb_path, "w", encoding="utf-8") as f:
     f.write(fb_response.text.strip())
 
-print(f"Published wrapped post to {post_href} and Facebook draft to {fb_path}")
+# Auto-regenerate sitemap.xml from root and posts/*.html files
+site_url = os.environ.get("SITE_URL", SITE_URL).rstrip("/")
+urls = [f"{site_url}/"]
+
+root_skip = {"404.html", "google-site-verification.html"}
+for fname in sorted(os.listdir(".")):
+    if fname.endswith(".html") and fname != "index.html" and fname not in root_skip:
+        urls.append(f"{site_url}/{fname}")
+
+if os.path.isdir("posts"):
+    for fname in sorted(os.listdir("posts")):
+        if fname.endswith(".html"):
+            urls.append(f"{site_url}/posts/{fname}")
+
+urls = list(dict.fromkeys(urls))
+
+sitemap_lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+]
+for u in urls:
+    sitemap_lines.append(f"  <url><loc>{html.escape(u)}</loc></url>")
+sitemap_lines.append("</urlset>")
+
+with open("sitemap.xml", "w", encoding="utf-8") as f:
+    f.write("\n".join(sitemap_lines) + "\n")
+
+print(f"Published wrapped post to {post_href}, Facebook draft to {fb_path}, and updated sitemap.xml ({len(urls)} URLs)")
