@@ -89,3 +89,30 @@ footer {
 }
 
 footer a { color: var(--accent); margin: 0 0.5rem; text-decoration: none; }
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.print-table th,
+.print-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem;
+  text-align: left;
+  height: 2.2rem;
+}
+
+@media print {
+  header,
+  .site-footer,
+  .no-print {
+    display: none;
+  }
+
+  main.article {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
