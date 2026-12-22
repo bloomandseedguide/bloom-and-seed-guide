@@ -42,6 +42,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add posts/ index.html social/
-          git commit -m "chore: publish article, homepage card, and FB draft" || exit 0
+          git add posts/ index.html social/ sitemap.xml
+          git commit -m "chore: publish article, homepage card, FB draft, and sitemap" || exit 0
           git push
