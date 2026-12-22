@@ -121,7 +121,8 @@ footer a { color: var(--accent); margin: 0 0.5rem; text-decoration: none; }
 @media print {
   header,
   .site-footer,
-  .no-print {
+  .no-print,
+  .print-btn {
     display: none;
   }
 
@@ -130,4 +131,5 @@ footer a { color: var(--accent); margin: 0 0.5rem; text-decoration: none; }
     padding: 0;
   }
 }
+
 
