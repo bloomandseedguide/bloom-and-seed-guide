@@ -48,9 +48,13 @@ post_href = f"posts/{slug}.html"
 post_url = f"{SITE_URL}/{post_href}"
 
 esc_title = html.escape(page_title)
+esc_title_attr = html.escape(page_title.lower())
 esc_category = html.escape(category)
 esc_summary = html.escape(summary)
 esc_url = html.escape(post_url)
+
+category_slug = re.sub(r"[^a-z0-9]+", "-", category.lower()).strip("-") or "general"
+esc_category_slug = html.escape(category_slug)
 
 full_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -94,7 +98,7 @@ if os.path.exists(index_path):
     marker = "<!-- AUTO-POSTS -->"
     card_html = (
         f"{marker}\n"
-        f'      <div class="card">\n'
+        f'      <div class="card" data-category="{esc_category_slug}" data-title="{esc_title_attr}">\n'
         f'        <h2><a href="{post_href}">{esc_title}</a></h2>\n'
         f'        <p class="meta">{esc_category} &bull; {html.escape(read_time)}</p>\n'
         f"        <p>{esc_summary}</p>\n"
