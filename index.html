@@ -7,6 +7,47 @@
   <meta name="description" content="Practical flower seed germination guides, warm-climate gardening tips, and troubleshooting for home gardeners and growers." />
   <link rel="stylesheet" href="style.css" />
   <!-- Paste Google AdSense script tag here once approved -->
+  <style>
+    .guide-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin: 1.25rem 0 1.5rem;
+    }
+    #guide-search {
+      flex: 1 1 260px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .filter-btn.is-active {
+      background: #166534;
+      border-color: #166534;
+      color: #ffffff;
+    }
+    .guide-empty {
+      padding: 1rem 0;
+      color: #64748b;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -25,170 +66,155 @@
     <h1>Practical Flower Seed &amp; Growing Guides</h1>
     <p>Clear, tested advice on germinating flower seeds, managing heat and humidity, and fixing common seedling problems.</p>
 
-    <div class="card">
+    <div class="guide-controls" role="region" aria-label="Filter and search guides">
+      <input
+        type="search"
+        id="guide-search"
+        placeholder="Search guides (e.g., damping-off, spacing, heat)..."
+        aria-label="Search guides"
+      />
+      <div class="category-filters" role="group" aria-label="Categories">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="marigold">Marigold</button>
+        <button type="button" class="filter-btn" data-filter="zinnia">Zinnia</button>
+        <button type="button" class="filter-btn" data-filter="vinca">Vinca</button>
+        <button type="button" class="filter-btn" data-filter="seed-starting">Seed Starting</button>
+      </div>
+    </div>
+    <p id="guide-empty" class="guide-empty" hidden>No matching guides found.</p>
+
+    <div class="card" data-category="marigold" data-title="how to start marigold seeds indoors for maximum blooms">
       <h2><a href="marigold-seed-germination.html">How to Start Marigold Seeds Indoors for Maximum Blooms</a></h2>
       <p class="meta">Seed Starting &bull; 5 min read</p>
       <p>Exact soil temperature, light requirements, and watering tips to get strong, compact marigold seedlings without stretching or damping-off.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="vinca" data-title="vinca (catharanthus) seed germination &amp; warm-climate care">
       <h2><a href="vinca-seed-germination.html">Vinca (Catharanthus) Seed Germination &amp; Warm-Climate Care</a></h2>
       <p class="meta">Seed Starting &bull; 4 min read</p>
       <p>How to germinate vinca seeds reliably in warm climates, prevent root rot, and keep flowering beds dense.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="zinnia" data-title="how to germinate zinnia seeds without transplant shock">
       <h2><a href="zinnia-seed-germination.html">How to Germinate Zinnia Seeds Without Transplant Shock</a></h2>
       <p class="meta">Seed Starting &bull; 4 min read</p>
       <p>Direct sowing vs. plug trays for zinnias, ideal soil warmth, and spacing for cut-flower stems.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="how to prevent damping-off in flower seed trays">
       <h2><a href="prevent-damping-off-seedlings.html">How to Prevent Damping-Off in Flower Seed Trays</a></h2>
       <p class="meta">Troubleshooting &bull; 4 min read</p>
       <p>Stop seedlings from pinching off at the soil line with sterile media, airflow, and watering discipline.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="coco coir vs. peat moss for flower seed starting">
       <h2><a href="coco-coir-vs-peat-seed-starting.html">Coco Coir vs. Peat Moss for Flower Seed Starting</a></h2>
       <p class="meta">Substrates &bull; 4 min read</p>
       <p>Compare rehydration, drainage, pH, and sustainability when choosing a seed-starting substrate.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="hardening off flower seedlings: a 7-day transition plan">
       <h2><a href="hardening-off-flower-seedlings.html">Hardening Off Flower Seedlings: A 7-Day Transition Plan</a></h2>
       <p class="meta">Transplanting &bull; 3 min read</p>
       <p>Acclimate indoor-grown flowers to direct UV and wind without bleaching leaves.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="cosmos seed germination: lean soil for stronger stems">
       <h2><a href="cosmos-seed-germination.html">Cosmos Seed Germination: Lean Soil for Stronger Stems</a></h2>
       <p class="meta">Seed Starting &bull; 3 min read</p>
       <p>Why over-fertilizing cosmos reduces blooms and how to sprout seeds in 7&ndash;10 days.</p>
     </div>
 
     <!-- AUTO-POSTS -->
-      <div class="card">
+      <div class="card" data-category="fertilizers" data-title="synthetic vs. organic flower fertilizers: pros, cons &amp; when to use each">
         <h2><a href="posts/2026-12-22-synthetic-vs-organic-flower-fertilizers-pros-cons-when-to-us.html">Synthetic vs. Organic Flower Fertilizers: Pros, Cons &amp; When to Use Each</a></h2>
         <p class="meta">fertilizers &bull; 5 min read</p>
         <p>Every home gardener wants vibrant, long-lasting blooms that steal the show in the neighborhood. But standing in the garden center aisle, you are often faced...</p>
       </div>
-      <div class="card">
+      <div class="card" data-category="marigold" data-title="best marigold varieties for day of the dead: supplier picks &amp; cut-flower comparison">
         <h2><a href="posts/2026-12-22-best-marigold-varieties-for-day-of-the-dead-supplier-picks-c.html">Best Marigold Varieties for Day of the Dead: Supplier Picks &amp; Cut-Flower Comparison</a></h2>
         <p class="meta">Varieties &bull; 5 min read</p>
         <p>Every autumn, brilliant golden and fiery orange blooms fill gardens and altars alike to honor loved ones during Día de los Muertos (Day of the Dead). Known...</p>
       </div>
-      <div class="card">
+      <div class="card" data-category="marigold" data-title="marigolds for the day of the dead: growing and using cempasúchil in your garden">
         <h2><a href="posts/2026-12-22-marigold-for-the-day-of-the-dead.html">Marigolds for the Day of the Dead: Growing and Using Cempasúchil in Your Garden</a></h2>
         <p class="meta">Uses &bull; 4 min read</p>
         <p>Every autumn, bright pools of orange and yellow light up altars, streets, and homes during the vibrant celebration of Día de los Muertos (Day of the Dead)....</p>
       </div>
-      <div class="card">
+      <div class="card" data-category="seed-starting" data-title="how to harden off flower seedlings before transplanting: a step-by-step guide">
         <h2><a href="posts/2026-12-21-how-to-harden-off-flower-seedlings-before-transplanting.html">How to Harden Off Flower Seedlings Before Transplanting: A Step-by-Step Guide</a></h2>
         <p class="meta">Seed Starting &bull; 4 min read</p>
         <p>Congratulations! You successfully germinated your favorite flower seeds indoors, nurtured them through their fragile sprout stage, and now you have vibrant,...</p>
       </div>
-      <div class="card">
+      <div class="card" data-category="marigold" data-title="marigold for thrip trap: your ultimate guide to natural pest control">
         <h2><a href="posts/2026-12-20-marigold-for-thrip-trap.html">Marigold for Thrip Trap: Your Ultimate Guide to Natural Pest Control</a></h2>
         <p class="meta">Protection &bull; 5 min read</p>
         <p>If you are a home gardener looking for a chemical-free way to protect your precious vegetables and flowers, you might already know about the magic of...</p>
       </div>
-      <div class="card">
+      <div class="card" data-category="seed-starting" data-title="how to prevent damping off in flower seedlings: a gardener&#x27;s guide">
         <h2><a href="posts/2026-12-20-prevent-damping-off-guide.html">How to Prevent Damping Off in Flower Seedlings: A Gardener&#x27;s Guide</a></h2>
         <p class="meta">Seedling Care &bull; 4 min read</p>
         <p>Starting flowers from seed is one of the most rewarding parts of gardening. There is nothing quite like watching tiny green shoots burst through the soil,...</p>
       </div>
-    <div class="card">
-  <h2><a href="posts/2026-12-20-zinnia-spacing.html">Zinnia Spacing Guide</a></h2>
-  <p class="meta">Flower Spacing &bull; 4 min read</p>
-  <p>Practical spacing, airflow, and planting tips for healthier zinnias from seed.</p>
-</div>
+      <div class="card" data-category="zinnia" data-title="zinnia spacing guide">
+        <h2><a href="posts/2026-12-20-zinnia-spacing.html">Zinnia Spacing Guide</a></h2>
+        <p class="meta">Flower Spacing &bull; 4 min read</p>
+        <p>Practical spacing, airflow, and planting tips for healthier zinnias from seed.</p>
+      </div>
+      <div class="card" data-category="seed-starting" data-title="best heat-tolerant flowers to grow from seed in tropical climates">
+        <h2><a href="posts/2026-12-20-heat-tolerant-flowers.html">Best Heat-Tolerant Flowers to Grow from Seed in Tropical Climates</a></h2>
+        <p class="meta">Tropical Gardening &bull; 4 min read</p>
+        <p>Grow heat-loving blooms directly from seed with practical planting steps, watering tips, and FAQs.</p>
+      </div>
+      <div class="card" data-category="marigold" data-title="how to start marigold seeds and manage common garden pests">
+        <h2><a href="posts/2026-12-20-marigold-seed-starting.html">How to Start Marigold Seeds and Manage Common Garden Pests</a></h2>
+        <p class="meta">Pest Control &bull; 4 min read</p>
+        <p>Indoor and outdoor seed-starting steps, germination tips, and companion planting for natural pest control.</p>
+      </div>
 
-    <div class="card">
-    <h2><a href="posts/2026-12-20-heat-tolerant-flowers.html">Best Heat-Tolerant Flowers to Grow from Seed in Tropical Climates</a></h2>
-    <p class="meta">Tropical Gardening &bull; 4 min read</p>
-    <p>Grow heat-loving blooms directly from seed with practical planting steps, watering tips, and FAQs.</p>
-</div>
-
-    <div class="card">
-  <h2><a href="posts/2026-12-20-marigold-seed-starting.html">How to Start Marigold Seeds and Manage Common Garden Pests</a></h2>
-  <p class="meta">Pest Control &bull; 4 min read</p>
-  <p>Indoor and outdoor seed-starting steps, germination tips, and companion planting for natural pest control.</p>
-</div>
-
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="celosia seed starting: surface sowing &amp; heat needs">
       <h2><a href="celosia-seed-starting-guide.html">Celosia Seed Starting: Surface Sowing &amp; Heat Needs</a></h2>
       <p class="meta">Seed Starting &bull; 3 min read</p>
       <p>How to start plume and cockscomb celosia without burying tiny seeds too deep.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="how to fix leggy flower seedlings (and prevent stretching)">
       <h2><a href="fix-leggy-flower-seedlings.html">How to Fix Leggy Flower Seedlings (and Prevent Stretching)</a></h2>
       <p class="meta">Troubleshooting &bull; 3 min read</p>
       <p>Diagnose tall, pale stems early and adjust light distance, temperature, and potting depth.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="bottom watering seed trays: step-by-step technique">
       <h2><a href="bottom-watering-seed-trays.html">Bottom Watering Seed Trays: Step-by-Step Technique</a></h2>
       <p class="meta">Watering &bull; 3 min read</p>
       <p>Build deeper roots and avoid washed-out seeds by watering trays from the bottom.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="storing flower seeds for high germination next season">
       <h2><a href="flower-seed-storage-viability.html">Storing Flower Seeds for High Germination Next Season</a></h2>
       <p class="meta">Seed Care &bull; 3 min read</p>
       <p>Control humidity and heat so leftover flower packets keep strong germination rates.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="growing gomphrena (globe amaranth) in hot climates">
       <h2><a href="gomphrena-growing-guide.html">Growing Gomphrena (Globe Amaranth) in Hot Climates</a></h2>
       <p class="meta">Warm-Climate Flowers &bull; 3 min read</p>
       <p>Heat-tolerant bedding and cut blooms that handle drought and humidity with minimal fuss.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="when (and when not) to pinch annual flower seedlings">
       <h2><a href="pinching-annual-flowers-for-bushel-blooms.html">When (and When Not) to Pinch Annual Flower Seedlings</a></h2>
       <p class="meta">Pruning &bull; 3 min read</p>
       <p>Trade one early center flower for branching stems on marigolds, zinnias, and cosmos.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="controlling fungus gnats around indoor seed trays">
       <h2><a href="fungus-gnats-seed-trays.html">Controlling Fungus Gnats Around Indoor Seed Trays</a></h2>
       <p class="meta">Troubleshooting &bull; 3 min read</p>
       <p>Break the larva cycle in moist potting mixes without harming young flower roots.</p>
     </div>
 
-    <div class="card">
+    <div class="card" data-category="seed-starting" data-title="grow light hours &amp; distance for compact flower seedlings">
       <h2><a href="grow-light-schedule-flower-seedlings.html">Grow Light Hours &amp; Distance for Compact Flower Seedlings</a></h2>
       <p class="meta">Equipment &bull; 3 min read</p>
-      <p>Set a simple timer schedule so seedlings stay stocky without leaf scorch.</p>
-    </div>
-
-    <div class="card">
-      <h2><a href="rainy-season-flower-bed-drainage.html">Preparing Flower Beds for Heavy Rain &amp; High Humidity</a></h2>
-      <p class="meta">Bed Prep &bull; 3 min read</p>
-      <p>Raised mounds, mulch margins, and variety choices that survive downpours.</p>
-    </div>
-
-    <div class="card">
-      <h2><a href="raw-vs-pelleted-vs-film-coated-seeds.html">Raw vs. Pelleted vs. Film-Coated Flower Seeds: Which Should You Choose?</a></h2>
-      <p class="meta">Seed Care &bull; 5 min read</p>
-      <p>Side-by-side comparison of size, sowing precision, disease protection, and pros and cons for every seed type.</p>
-    </div>
-
-    <div class="card">
-      <h2><a href="how-to-read-flower-seed-packet.html">How to Read a Flower Seed Packet: Days to Bloom, Spacing &amp; Lot Dates</a></h2>
-      <p class="meta">Seed Care &bull; 4 min read</p>
-      <p>Understand sowing depth, days to germination, packed-for dates, and spacing specs before planting.</p>
-    </div>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Bloom &amp; Seed Guide &middot;
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-    </p>
-  </footer>
-</body>
-</html>
+      <p>Set
