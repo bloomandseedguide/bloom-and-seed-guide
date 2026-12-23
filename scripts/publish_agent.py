@@ -6,7 +6,7 @@ from google import genai
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-SITE_URL = "https://bloomandseedguide.com"
+SITE_URL = os.environ.get("SITE_URL", "https://bloomandseedguide.com").rstrip("/")
 
 topic = os.environ.get("POST_TOPIC", "").strip() or "How to harden off flower seedlings before transplanting"
 category = os.environ.get("POST_CATEGORY", "").strip() or "Seed Starting"
@@ -44,12 +44,26 @@ first_p_match = re.search(r"<p[^>]*>(.*?)</p>", article_html, re.IGNORECASE | re
 raw_summary = re.sub(r"<[^>]+>", "", first_p_match.group(1)).strip() if first_p_match else topic
 summary = (raw_summary[:157].rsplit(" ", 1)[0] + "...") if len(raw_summary) > 160 else raw_summary
 
+post_href = f"posts/{slug}.html"
+post_url = f"{SITE_URL}/{post_href}"
+
+esc_title = html.escape(page_title)
+esc_category = html.escape(category)
+esc_summary = html.escape(summary)
+esc_url = html.escape(post_url)
+
 full_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html.escape(page_title)} | Bloom &amp; Seed Guide</title>
+  <title>{esc_title} | Bloom &amp; Seed Guide</title>
+  <meta name="description" content="{esc_summary}">
+  <link rel="canonical" href="{esc_url}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{esc_title} | Bloom &amp; Seed Guide">
+  <meta property="og:description" content="{esc_summary}">
+  <meta property="og:url" content="{esc_url}">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -68,7 +82,6 @@ full_html = f"""<!DOCTYPE html>
 """
 
 os.makedirs("posts", exist_ok=True)
-post_href = f"posts/{slug}.html"
 with open(post_href, "w", encoding="utf-8") as f:
     f.write(full_html)
 
@@ -80,12 +93,12 @@ if os.path.exists(index_path):
 
     marker = "<!-- AUTO-POSTS -->"
     card_html = (
-        f'{marker}\n'
+        f"{marker}\n"
         f'      <div class="card">\n'
-        f'        <h2><a href="{post_href}">{html.escape(page_title)}</a></h2>\n'
-        f'        <p class="meta">{html.escape(category)} &bull; {html.escape(read_time)}</p>\n'
-        f'        <p>{html.escape(summary)}</p>\n'
-        f'      </div>'
+        f'        <h2><a href="{post_href}">{esc_title}</a></h2>\n'
+        f'        <p class="meta">{esc_category} &bull; {html.escape(read_time)}</p>\n'
+        f"        <p>{esc_summary}</p>\n"
+        f"      </div>"
     )
 
     if post_href not in index_html and marker in index_html:
@@ -97,7 +110,6 @@ if os.path.exists(index_path):
         print("Skipped index.html update (already linked or marker missing)")
 
 # Generate ready-to-post Facebook copy
-post_url = f"{SITE_URL}/{post_href}"
 fb_prompt = f"""
 Write one ready-to-post Facebook Page caption for a gardening audience promoting this article:
 Title: {page_title}
@@ -124,18 +136,17 @@ with open(fb_path, "w", encoding="utf-8") as f:
     f.write(fb_response.text.strip())
 
 # Auto-regenerate sitemap.xml from root and posts/*.html files
-site_url = os.environ.get("SITE_URL", SITE_URL).rstrip("/")
-urls = [f"{site_url}/"]
+urls = [f"{SITE_URL}/"]
 
 root_skip = {"404.html", "google-site-verification.html"}
 for fname in sorted(os.listdir(".")):
     if fname.endswith(".html") and fname != "index.html" and fname not in root_skip:
-        urls.append(f"{site_url}/{fname}")
+        urls.append(f"{SITE_URL}/{fname}")
 
 if os.path.isdir("posts"):
     for fname in sorted(os.listdir("posts")):
         if fname.endswith(".html"):
-            urls.append(f"{site_url}/posts/{fname}")
+            urls.append(f"{SITE_URL}/posts/{fname}")
 
 urls = list(dict.fromkeys(urls))
 
