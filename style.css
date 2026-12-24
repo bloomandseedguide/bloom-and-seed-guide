@@ -192,3 +192,23 @@ footer a { color: var(--accent); margin: 0 0.5rem; text-decoration: none; }
     padding: 0;
   }
 }
+/* Uniform image sizing inside article guides */
+.article figure {
+  margin: 1.5rem 0;
+}
+
+.article figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* Locks every photo to the same shape */
+  object-fit: cover;      /* Crops edges neatly instead of stretching */
+  border-radius: 8px;
+  display: block;
+}
+
+.article figcaption {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
