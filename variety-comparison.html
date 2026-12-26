@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flower Variety Comparison Table | Bloom &amp; Seed Guide</title>
+  <meta name="description" content="Filter and compare marigold, vinca, zinnia, and other flower varieties across breeders by height, bloom size, climate suitability, temperature, and day length." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="index.html">Bloom &amp; Seed Guide</a>
+      <div>
+        <a href="index.html">Guides</a>
+        <a href="variety-comparison.html">Comparisons</a>
+        <a href="printables.html">Printables</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Flower Variety Comparison Table</h1>
+    <p class="meta">Reference Tool &middot; Filter by crop, breeder, height, or climate</p>
+    <p>Compare popular flower series side by side by plant height, flower size, seasonal performance, and climate fit. Use the filters below to narrow down options for containers, bedding, or cut-flower production.</p>
+
+    <div class="comparison-controls" role="region" aria-label="Filter flower varieties">
+      <input
+        type="search"
+        id="var-search"
+        placeholder="Search variety, crop, breeder, or use (e.g., cut, pot, heat)..."
+        aria-label="Search varieties"
+      />
+
+      <select id="filter-crop" aria-label="Filter by flower crop">
+        <option value="all">All Crops</option>
+        <option value="marigold">Marigold</option>
+        <option value="vinca">Vinca</option>
+        <option value="zinnia">Zinnia</option>
+        <option value="celosia">Celosia</option>
+      </select>
+
+      <select id="filter-breeder" aria-label="Filter by breeder">
+        <option value="all">All Breeders</option>
+        <option value="AmeriSeed">AmeriSeed</option>
+        <option value="PanAmerican Seed">PanAmerican Seed</option>
+        <option value="Syngenta Flowers">Syngenta Flowers</option>
+        <option value="Sakata">Sakata</option>
+        <option value="Ball Seed">Ball Seed</option>
+      </select>
+
+      <select id="filter-height" aria-label="Filter by plant height">
+        <option value="all">All Heights</option>
+        <option value="compact">Compact (&le; 35 cm)</option>
+        <option value="medium">Medium (36–70 cm)</option>
+        <option value="tall">Tall (&gt; 70 cm)</option>
+      </select>
+
+      <select id="filter-climate" aria-label="Filter by climate suitability">
+        <option value="all">All Climates</option>
+        <option value="asia-tropical">Asia (Tropical / Warm)</option>
+        <option value="warm-temperate">Warm Temperate</option>
+        <option value="all-season">All-Season / Mild</option>
+      </select>
+
+      <button type="button" id="var-reset" class="reset-btn">Reset</button>
+    </div>
+
+    <div class="ref-bar" role="note" aria-label="Monthly temperature and day length reference">
+      <strong>Asia (Tropical/Warm) Reference:</strong> Temp <strong>15–40&deg;C</strong> overall &middot; Day length <strong>10–13 h/day</strong>
+      (Jan–Feb: 15–25&deg;C / 10h; Mar: 25–30&deg;C / 12h; Apr–Jun: 25–40&deg;C / 12–13h;
+      Jul–Sep: 25–35&deg;C / 13–12h; Oct: 25–30&deg;C / 12h; Nov–Dec: 15–25&deg;C / 10h)
+    </div>
+
+    <div class="table-wrap">
+      <table class="compare-table" id="variety-table">
+        <thead>
+          <tr>
+            <th>Variety</th>
+            <th>Crop</th>
+            <th>Breeder</th>
+            <th>Region / Climate</th>
+            <th>Temp (&deg;C)</th>
+            <th>Day Length</th>
+            <th>Use</th>
+            <th>Flower Size</th>
+            <th>Winter (cm)</th>
+            <th>Summer (cm)</th>
+            <th>Rainy (cm)</th>
+            <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+            <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="compact" data-climate="asia-tropical">
+            <td>Little Duck</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Pot</span></td><td>8–9 cm</td><td>15–20</td><td>20–25</td><td>25–30</td>
+            <td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="compact" data-climate="asia-tropical">
+            <td>Big Duck</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Pot/Bedding</span></td><td>8–9 cm</td><td>20–25</td><td>30–35</td><td>35–40</td>
+            <td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="medium" data-climate="asia-tropical">
+            <td>Bali</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Bedding</span></td><td>8–10 cm</td><td>30–45</td><td>60–70</td><td>70–75</td>
+            <td>★</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td><td>✓</td><td>✓</td><td>★</td><td>★</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="medium" data-climate="asia-tropical">
+            <td>Bindi</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Bedding/Cut</span></td><td>8–10 cm</td><td>45–60</td><td>70–80</td><td>70–75</td>
+            <td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>★</td><td>★</td><td>★</td><td>★</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="tall" data-climate="asia-tropical">
+            <td>Narai</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>8–10 cm</td><td>60–70</td><td>80–100</td><td>80–100</td>
+            <td>✕</td><td>✕</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="tall" data-climate="asia-tropical">
+            <td>Oriental</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>10–13 cm</td><td>50–60</td><td>80–100</td><td>100–120</td>
+            <td>✕</td><td>✕</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="tall" data-climate="asia-tropical">
+            <td>Oriental Plus</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>10–13 cm</td><td>50–60</td><td>80–100</td><td>100–120</td>
+            <td>✕</td><td>✕</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>★</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="tall" data-climate="asia-tropical">
+            <td>Garuda</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>9–12 cm</td><td>70–80</td><td>80–100</td><td>100–120</td>
+            <td>★</td><td>★</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✓</td><td>★</td><td>★</td><td>★</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="tall" data-climate="asia-tropical">
+            <td>Garuda Plus</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>10–13 cm</td><td>70–80</td><td>80–100</td><td>100–120</td>
+            <td>★</td><td>★</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✓</td><td>★</td><td>★</td><td>★</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="tall" data-climate="asia-tropical">
+            <td>Chedi</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>10–12 cm</td><td>80–100</td><td>80–100</td><td>100–120</td>
+            <td>★</td><td>★</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✓</td><td>★</td><td>★</td><td>★</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="tall" data-climate="asia-tropical">
+            <td>Mayan</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>6–7 cm</td><td>70–75</td><td>80–100</td><td>100–120</td>
+            <td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>★</td><td>★</td><td>★</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td>
+          </tr>
+          <tr data-crop="marigold" data-breeder="AmeriSeed" data-height="medium" data-climate="asia-tropical">
+            <td>White Swan</td><td>Marigold</td><td>AmeriSeed</td><td>Asia (Tropical/Warm)</td><td>15–40</td><td>10–13 h</td><td><span class="badge">Cut</span></td><td>7–8 cm</td><td>60–65</td><td>70–75</td><td>75–80</td>
+            <td>✓</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✓</td><td>✓</td><td>✓</td><td>★</td><td>★</td><td>★</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p id="table-count" class="table-count"></p>
+    <p class="meta" style="margin-top: 0.5rem;"><strong>Legend:</strong> ★ Highly Recommended &middot; ✓ Recommend &middot; ✕ Not Recommend</p>
+    <p class="meta"><em>Note:</em> Plant height and bloom size vary by day length, temperature, and growing media. Verify current specifications against official breeder catalogs before commercial planting.</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bloom &amp; Seed Guide &middot;
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <script>
+  (() => {
+    const searchInput = document.getElementById("var-search");
+    const cropSelect = document.getElementById("filter-crop");
+    const breederSelect = document.getElementById("filter-breeder");
+    const heightSelect = document.getElementById("filter-height");
+    const climateSelect = document.getElementById("filter-climate");
+    const resetBtn = document.getElementById("var-reset");
+    const rows = Array.from(document.querySelectorAll("#variety-table tbody tr"));
+    const countEl = document.getElementById("table-count");
+
+    function filterTable() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const crop = cropSelect.value;
+      const breeder = breederSelect.value;
+      const height = heightSelect.value;
+      const climate = climateSelect.value;
+      let visible = 0;
+
+      for (const row of rows) {
+        const matchCrop = crop === "all" || row.dataset.crop === crop;
+        const matchBreeder = breeder === "all" || row.dataset.breeder === breeder;
+        const matchHeight = height === "all" || row.dataset.height === height;
+        const matchClimate = climate === "all" || row.dataset.climate === climate;
+        const matchText = !q || (row.textContent || "").toLowerCase().includes(q);
+        const show = matchCrop && matchBreeder && matchHeight && matchClimate && matchText;
+
+        row.hidden = !show;
+        if (show) visible += 1;
+      }
+
+      countEl.textContent = visible === 0
+        ? "No matching varieties found. Try resetting a filter."
+        : `Showing ${visible} of ${rows.length} varieties`;
+    }
+
+    [searchInput, cropSelect, breederSelect, heightSelect, climateSelect].forEach((el) => {
+      el.addEventListener(el.tagName === "INPUT" ? "input" : "change", filterTable);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      cropSelect.value = "all";
+      breederSelect.value = "all";
+      heightSelect.value = "all";
+      climateSelect.value = "all";
+      filterTable();
+    });
+
+    filterTable();
+  })();
+  </script>
+</body>
+</html>
